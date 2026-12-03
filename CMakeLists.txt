@@ -129,6 +129,10 @@ add_executable(system_loader
 	darling/src/sandbox-dummy.c
 	version.c # Too make the .exp file work
 )
+if (DARLING_NATIVE_KERNEL)
+	# native answers for the emulation-layer hooks dyld calls (see the file)
+	target_sources(system_loader PRIVATE darling/src/native_kernel.c)
+endif()
 
 use_ld64(system_loader)
 dsym(system_loader)
